@@ -4,10 +4,13 @@ import models.login.LoginBodyModel;
 import org.junit.jupiter.api.Test;
 
 import static io.restassured.RestAssured.given;
-import static io.restassured.http.ContentType.JSON;
 import static java.lang.String.format;
+import static org.hamcrest.Matchers.emptyString;
+import static org.hamcrest.Matchers.equalTo;
 import static specs.login.LoginSpec.loginRequestSpec;
 import static specs.login.LoginSpec.successfulLoginResponseSpec;
+import static specs.logout.LogoutSpec.logoutRequestSpec;
+import static specs.logout.LogoutSpec.successfulLogoutResponseSpec;
 
 public class LogoutTests extends TestBase {
 
@@ -29,16 +32,13 @@ public class LogoutTests extends TestBase {
 //        String logoutData = "{\"refresh\": \"" + refreshToken + "\"}";
         String logoutData = format("{\"refresh\": \"%s\"}", refreshToken);
 
-        given()
-                .log().all()
-                .contentType(JSON)
+        given(logoutRequestSpec)
                 .body(logoutData)
-                .basePath("/api/v1")
                 .when()
                 .post("/auth/logout/")
                 .then()
-                .log().all()
-                .statusCode(200);
+                .spec(successfulLogoutResponseSpec)
+                .body(equalTo("{}"));
 
     }
 

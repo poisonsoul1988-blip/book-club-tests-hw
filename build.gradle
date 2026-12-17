@@ -16,6 +16,7 @@ dependencies {
             "org.assertj:assertj-core:3.27.7",
             "net.datafaker:datafaker:3.0.0"
     )
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 tasks.withType(Test) {
