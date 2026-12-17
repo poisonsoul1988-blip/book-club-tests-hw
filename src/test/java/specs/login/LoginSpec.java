@@ -1,7 +1,6 @@
 package specs.login;
 
 import io.restassured.builder.ResponseSpecBuilder;
-import io.restassured.http.ContentType;
 import io.restassured.specification.RequestSpecification;
 import io.restassured.specification.ResponseSpecification;
 
@@ -32,5 +31,21 @@ public class LoginSpec {
             .expectBody(matchesJsonSchemaInClasspath
                     ("schemas/login/wrong_credentials_response_schema.json"))
             .expectBody("detail", notNullValue())
+            .build();
+
+    public static ResponseSpecification missingUserRegistrationResponseSpec = new ResponseSpecBuilder()
+            .log(ALL)
+            .expectStatusCode(400)
+            .expectBody(matchesJsonSchemaInClasspath
+                    ("schemas/login/missing_user_registration_response_schema.json"))
+            .expectBody("username", notNullValue())
+            .build();
+
+    public static ResponseSpecification missingPasswordRegistrationResponseSpec = new ResponseSpecBuilder()
+            .log(ALL)
+            .expectStatusCode(400)
+            .expectBody(matchesJsonSchemaInClasspath
+                    ("schemas/login/missing_password_registration_response.json"))
+            .expectBody("password", notNullValue())
             .build();
 }

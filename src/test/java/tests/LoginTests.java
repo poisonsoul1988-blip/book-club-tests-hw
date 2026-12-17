@@ -1,8 +1,6 @@
 package tests;
 
-import models.login.LoginBodyModel;
-import models.login.LoginResponseModel;
-import models.login.WrongCredentialsLoginResponseModel;
+import models.login.*;
 import org.junit.jupiter.api.Test;
 
 import static io.restassured.RestAssured.given;
@@ -14,6 +12,7 @@ public class LoginTests extends TestBase {
     String username = "qaguru";
     String password = "qaguru123";
     String wrongPassword = "123";
+    String nonExistingUser = "NnOoNnEeXiSsTtIiNnGg";
 
     @Test
     public void successfulLoginTest(){
@@ -57,6 +56,69 @@ public class LoginTests extends TestBase {
         String actualDetailError = loginResponse.detail();
 
         assertThat(actualDetailError).isEqualTo(expectedDetailError);
+    }
+
+    @Test
+    public void nonExistingUserLoginTest(){
+
+        LoginBodyModel loginData = new LoginBodyModel(nonExistingUser, wrongPassword);
+        String expectedDetailError = "Invalid username or password.";
+
+
+        WrongCredentialsLoginResponseModel loginResponse = given(loginRequestSpec)
+                .body(loginData)
+                .when()
+                .post("/auth/token/")
+                .then()
+                .spec(wrongCredentialsResponseSpec)
+                .extract().body().as(WrongCredentialsLoginResponseModel.class);
+
+
+        String actualDetailError = loginResponse.detail();
+
+        assertThat(actualDetailError).isEqualTo(expectedDetailError);
+    }
+
+    @Test
+    public void missingUserLoginTest(){
+
+        LoginBodyModel loginData = new LoginBodyModel(null, wrongPassword);
+        String expectedUsernameError = "This field may not be null.";
+
+
+        MissingUsernameLoginResponseModel missingUsernameResponse = given(loginRequestSpec)
+                .body(loginData)
+                .when()
+                .post("/auth/token/")
+                .then()
+                .spec(missingUserRegistrationResponseSpec)
+                .extract().body().as(MissingUsernameLoginResponseModel.class);
+
+
+        String actualUsernameError = missingUsernameResponse.username().getFirst();
+
+        assertThat(actualUsernameError).isEqualTo(expectedUsernameError);
+    }
+
+    @Test
+    public void missingPasswordLoginTest(){
+
+        LoginWithoutPasswordBodyModel loginData = new LoginWithoutPasswordBodyModel(username);
+        String expectedPasswordError = "This field is required.";
+
+
+        MissingPasswordLoginResponseModel missingPasswordResponse = given(loginRequestSpec)
+                .body(loginData)
+                .when()
+                .post("/auth/token/")
+                .then()
+                .spec(missingPasswordRegistrationResponseSpec)
+                .extract().body().as(MissingPasswordLoginResponseModel.class);
+
+
+        String actualPasswordError = missingPasswordResponse.password().getFirst();
+
+        assertThat(actualPasswordError).isEqualTo(expectedPasswordError);
     }
 
 }

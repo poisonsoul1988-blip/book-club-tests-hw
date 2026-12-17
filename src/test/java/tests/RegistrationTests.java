@@ -1,6 +1,6 @@
 package tests;
 
-import models.registration.ExistingUserResponseModel;
+import models.registration.ExistingUserRegistrationResponseModel;
 import models.registration.RegistrationBodyModel;
 import models.registration.RegistrationResponseModel;
 import net.datafaker.Faker;
@@ -8,8 +8,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static io.restassured.RestAssured.given;
-import static io.restassured.http.ContentType.JSON;
-import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.hamcrest.Matchers.notNullValue;
 import static specs.registration.RegistrationSpec.registrationRequestSpec;
@@ -79,7 +77,7 @@ public class RegistrationTests extends TestBase {
 
         assertThat(actualUsername).isEqualTo(username);
 
-        ExistingUserResponseModel existingUserResponse =
+        ExistingUserRegistrationResponseModel existingUserResponse =
                 given(registrationRequestSpec)
                 .body(registrationData)
                 .when()
@@ -87,7 +85,7 @@ public class RegistrationTests extends TestBase {
                 .then()
                 .log().all()
                 .extract().body()
-                .as(ExistingUserResponseModel.class);
+                .as(ExistingUserRegistrationResponseModel.class);
 
         String actualError = existingUserResponse.username().getFirst();
 
