@@ -1,16 +1,18 @@
 package tests;
 
 import models.login.LoginBodyModel;
+import models.logout.EmptyTokenLogoutResponseBodyModel;
+import models.update.MissingUsernameUpdateResponseBodyModel;
 import org.junit.jupiter.api.Test;
 
 import static io.restassured.RestAssured.given;
 import static java.lang.String.format;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.hamcrest.Matchers.emptyString;
 import static org.hamcrest.Matchers.equalTo;
 import static specs.login.LoginSpec.loginRequestSpec;
 import static specs.login.LoginSpec.successfulLoginResponseSpec;
-import static specs.logout.LogoutSpec.logoutRequestSpec;
-import static specs.logout.LogoutSpec.successfulLogoutResponseSpec;
+import static specs.logout.LogoutSpec.*;
 
 public class LogoutTests extends TestBase {
 
@@ -40,6 +42,26 @@ public class LogoutTests extends TestBase {
                 .spec(successfulLogoutResponseSpec)
                 .body(equalTo("{}"));
 
+    }
+
+    @Test
+    public void missingTokenLogoutTest(){
+        String logoutData = "";
+        String expectedTokenError = "This field is required.";
+
+        EmptyTokenLogoutResponseBodyModel emptyTokenLogoutResponse =
+        given(logoutRequestSpec)
+                .body(logoutData)
+                .when()
+                .post("/auth/logout/")
+                .then()
+                .spec(emptyTokenResponseSpec)
+                .extract()
+                .as(EmptyTokenLogoutResponseBodyModel.class);
+
+        String actualUsernameError = emptyTokenLogoutResponse.refresh().getFirst();
+
+        assertThat(actualUsernameError).isEqualTo(expectedTokenError);
     }
 
 }
