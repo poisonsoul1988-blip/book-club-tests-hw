@@ -7,6 +7,7 @@ import net.datafaker.Faker;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import static io.qameta.allure.Allure.step;
 import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.hamcrest.Matchers.notNullValue;
@@ -63,6 +64,7 @@ public class RegistrationTests extends TestBase {
         RegistrationBodyModel registrationData = new  RegistrationBodyModel(username, password);
         String expectedError = "A user with that username already exists.";
 
+        step("New user registration", () -> {
         RegistrationResponseModel registrationResponse =
                 given(registrationRequestSpec)
                 .body(registrationData)
@@ -76,7 +78,9 @@ public class RegistrationTests extends TestBase {
         String actualUsername = registrationResponse.username();
 
         assertThat(actualUsername).isEqualTo(username);
+        });
 
+        step("Registration with an already registered username", () -> {
         ExistingUserRegistrationResponseModel existingUserResponse =
                 given(registrationRequestSpec)
                 .body(registrationData)
@@ -90,5 +94,7 @@ public class RegistrationTests extends TestBase {
         String actualError = existingUserResponse.username().getFirst();
 
         assertThat(actualError).isEqualTo(expectedError);
+        });
+
     }
 }

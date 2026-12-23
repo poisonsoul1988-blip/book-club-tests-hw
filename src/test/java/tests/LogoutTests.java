@@ -5,6 +5,7 @@ import models.logout.EmptyTokenLogoutResponseBodyModel;
 import models.update.MissingUsernameUpdateResponseBodyModel;
 import org.junit.jupiter.api.Test;
 
+import static io.qameta.allure.Allure.step;
 import static io.restassured.RestAssured.given;
 import static java.lang.String.format;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
@@ -23,24 +24,26 @@ public class LogoutTests extends TestBase {
     public void successfulLogoutTest(){
         LoginBodyModel loginData = new LoginBodyModel(username, password);
 
-        String refreshToken = given(loginRequestSpec)
-                .body(loginData)
-                .when()
-                .post("/auth/token/")
-                .then()
-                .spec(successfulLoginResponseSpec)
-                .extract().body().path("refresh");
+        String refreshToken = step("Authorization and getting a token", () ->
+            given(loginRequestSpec)
+                    .body(loginData)
+                    .when()
+                    .post("/auth/token/")
+                    .then()
+                    .spec(successfulLoginResponseSpec)
+                    .extract().body().path("refresh"));
 
-//        String logoutData = "{\"refresh\": \"" + refreshToken + "\"}";
-        String logoutData = format("{\"refresh\": \"%s\"}", refreshToken);
+        step("Logout request", () -> {
+            String logoutData = format("{\"refresh\": \"%s\"}", refreshToken);
 
-        given(logoutRequestSpec)
+            given(logoutRequestSpec)
                 .body(logoutData)
                 .when()
                 .post("/auth/logout/")
                 .then()
                 .spec(successfulLogoutResponseSpec)
                 .body(equalTo("{}"));
+        });
 
     }
 

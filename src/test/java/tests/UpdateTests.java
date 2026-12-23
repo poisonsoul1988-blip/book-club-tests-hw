@@ -11,6 +11,7 @@ import net.datafaker.Faker;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import static io.qameta.allure.Allure.step;
 import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static specs.login.LoginSpec.loginRequestSpec;
@@ -45,6 +46,7 @@ public class UpdateTests extends TestBase {
 
         RegistrationBodyModel registrationData = new  RegistrationBodyModel(username, password);
 
+        step("New user registration", () -> {
                 given(registrationRequestSpec)
                 .body(registrationData)
                 .when()
@@ -53,7 +55,9 @@ public class UpdateTests extends TestBase {
                 .spec(successfulRegistrationResponseSpec)
                 .extract()
                 .as(RegistrationResponseModel.class);
+        });
 
+        step("Login by created user", () -> {
         LoginBodyModel loginData = new LoginBodyModel(username, password);
 
         accessToken = given(loginRequestSpec)
@@ -63,7 +67,9 @@ public class UpdateTests extends TestBase {
                 .then()
                 .spec(successfulLoginResponseSpec)
                 .extract().body().path("access");
+        });
 
+        step("Update request", () -> {
         UpdateRequestBodyModel updateData =
                 new  UpdateRequestBodyModel(usernameNew, firstName, lastName, email);
         String ipAddrRegexp = "^((25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.)" +
@@ -93,12 +99,13 @@ public class UpdateTests extends TestBase {
         assertThat(actualLastName).isEqualTo(lastName);
         assertThat(actualEmail).isEqualTo(email);
         assertThat(actualRemoteAddr).matches(ipAddrRegexp);
-
+        });
     }
 
     @Test
     public void missingUserUpdateTest() {
 
+        step("New user registration", () -> {
         RegistrationBodyModel registrationData = new  RegistrationBodyModel(username, password);
 
         given(registrationRequestSpec)
@@ -109,7 +116,9 @@ public class UpdateTests extends TestBase {
                 .spec(successfulRegistrationResponseSpec)
                 .extract()
                 .as(RegistrationResponseModel.class);
+        });
 
+        step("Login by created user", () -> {
         LoginBodyModel loginData = new LoginBodyModel(username, password);
 
         accessToken = given(loginRequestSpec)
@@ -119,7 +128,9 @@ public class UpdateTests extends TestBase {
                 .then()
                 .spec(successfulLoginResponseSpec)
                 .extract().body().path("access");
+        });
 
+        step("Update request with missing username in request body", () -> {
         MissingUsernameUpdateRequestBodyModel updateData =
                 new  MissingUsernameUpdateRequestBodyModel(firstName, lastName, email);
         String expectedUsernameError = "This field is required.";
@@ -139,6 +150,7 @@ public class UpdateTests extends TestBase {
 
         assertThat(actualUsernameError).isEqualTo(expectedUsernameError);
 
+        });
     }
 
 }
