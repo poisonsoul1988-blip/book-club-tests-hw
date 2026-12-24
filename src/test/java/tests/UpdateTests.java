@@ -16,7 +16,6 @@ import org.junit.jupiter.api.Test;
 import java.util.UUID;
 
 import static io.qameta.allure.Allure.step;
-import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
 public class UpdateTests extends TestBase {
@@ -39,7 +38,7 @@ public class UpdateTests extends TestBase {
         Faker faker = new Faker();
         username = faker.name().firstName() + System.currentTimeMillis();
         password = faker.name().firstName();
-        usernameNew = faker.name().firstName() + "_" + UUID.randomUUID().toString().substring(0, 8);;
+        usernameNew = faker.name().firstName() + "_" + UUID.randomUUID().toString().substring(0, 8);
         firstName = faker.name().firstName();
         lastName = faker.name().lastName();
         email = faker.internet().emailAddress();
@@ -57,7 +56,7 @@ public class UpdateTests extends TestBase {
         step("Login by created user", () -> {
         LoginBodyModel loginData = new LoginBodyModel(username, password);
 
-        accessToken = loginApi.loginAndGeatAccessToken(loginData);
+        accessToken = loginApi.loginAndGetAccessToken(loginData);
         });
 
         step("Update request", () -> {
@@ -96,7 +95,7 @@ public class UpdateTests extends TestBase {
         step("Login by created user", () -> {
             LoginBodyModel loginData = new LoginBodyModel(username, password);
 
-            accessToken = loginApi.loginAndGeatAccessToken(loginData);
+            accessToken = loginApi.loginAndGetAccessToken(loginData);
         });
 
         step("Update request with missing username in request body", () -> {

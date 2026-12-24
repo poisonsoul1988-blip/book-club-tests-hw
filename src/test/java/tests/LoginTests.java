@@ -4,9 +4,8 @@ import api.AuthApiClient;
 import models.login.*;
 import org.junit.jupiter.api.Test;
 
-import static io.restassured.RestAssured.given;
+
 import static org.assertj.core.api.AssertionsForInterfaceTypes.assertThat;
-import static specs.login.LoginSpec.*;
 
 public class LoginTests extends TestBase {
 

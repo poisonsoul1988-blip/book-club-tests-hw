@@ -29,7 +29,7 @@ public class AuthApiClient {
                 .extract().body().path("refresh");
     }
 
-    public String loginAndGeatAccessToken (LoginBodyModel loginData) {
+    public String loginAndGetAccessToken (LoginBodyModel loginData) {
         return given(loginRequestSpec)
                 .body(loginData)
                 .when()

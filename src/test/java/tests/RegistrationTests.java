@@ -1,6 +1,5 @@
 package tests;
 
-import api.AuthApiClient;
 import api.RegistrationApiClient;
 import models.registration.ExistingUserRegistrationResponseModel;
 import models.registration.RegistrationBodyModel;
@@ -10,12 +9,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static io.qameta.allure.Allure.step;
-import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
-import static org.hamcrest.Matchers.notNullValue;
-import static specs.registration.RegistrationSpec.registrationRequestSpec;
-import static specs.registration.RegistrationSpec.successfulRegistrationResponseSpec;
-
 public class RegistrationTests extends TestBase {
 
     String username;
