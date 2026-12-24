@@ -1,5 +1,6 @@
 package tests;
 
+import api.AuthApiClient;
 import models.login.LoginBodyModel;
 import models.logout.EmptyTokenLogoutResponseBodyModel;
 import models.update.MissingUsernameUpdateResponseBodyModel;
@@ -20,31 +21,19 @@ public class LogoutTests extends TestBase {
     String username = "qaguru";
     String password = "qaguru123";
 
+    private final AuthApiClient api = new AuthApiClient();
+
     @Test
     public void successfulLogoutTest(){
         LoginBodyModel loginData = new LoginBodyModel(username, password);
 
         String refreshToken = step("Authorization and getting a token", () ->
-            given(loginRequestSpec)
-                    .body(loginData)
-                    .when()
-                    .post("/auth/token/")
-                    .then()
-                    .spec(successfulLoginResponseSpec)
-                    .extract().body().path("refresh"));
+            api.loginAndGetAuthToken(loginData));
 
         step("Logout request", () -> {
             String logoutData = format("{\"refresh\": \"%s\"}", refreshToken);
-
-            given(logoutRequestSpec)
-                .body(logoutData)
-                .when()
-                .post("/auth/logout/")
-                .then()
-                .spec(successfulLogoutResponseSpec)
-                .body(equalTo("{}"));
+            api.logout(logoutData);
         });
-
     }
 
     @Test
@@ -53,18 +42,9 @@ public class LogoutTests extends TestBase {
         String expectedTokenError = "This field is required.";
 
         EmptyTokenLogoutResponseBodyModel emptyTokenLogoutResponse =
-        given(logoutRequestSpec)
-                .body(logoutData)
-                .when()
-                .post("/auth/logout/")
-                .then()
-                .spec(emptyTokenResponseSpec)
-                .extract()
-                .as(EmptyTokenLogoutResponseBodyModel.class);
+                api.logoutWithMissingToken(logoutData);
 
         String actualUsernameError = emptyTokenLogoutResponse.refresh().getFirst();
-
         assertThat(actualUsernameError).isEqualTo(expectedTokenError);
     }
-
 }

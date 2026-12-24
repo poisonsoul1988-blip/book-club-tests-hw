@@ -1,5 +1,7 @@
 package tests;
 
+import api.AuthApiClient;
+import api.RegistrationApiClient;
 import models.registration.ExistingUserRegistrationResponseModel;
 import models.registration.RegistrationBodyModel;
 import models.registration.RegistrationResponseModel;
@@ -19,6 +21,8 @@ public class RegistrationTests extends TestBase {
     String username;
     String password;
 
+    private final RegistrationApiClient api = new RegistrationApiClient();
+
     @BeforeEach
     public void prepareTestData() {
         Faker faker = new Faker();
@@ -33,14 +37,7 @@ public class RegistrationTests extends TestBase {
         String ipAddrRegexp = "^((25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)\\.)" +
                 "{3}(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)$";
 
-        RegistrationResponseModel registrationResponse = given(registrationRequestSpec)
-                .body(registrationData)
-                .when()
-                .post("/users/register/")
-                .then()
-                .spec(successfulRegistrationResponseSpec)
-                .extract()
-                .as(RegistrationResponseModel.class);
+        RegistrationResponseModel registrationResponse = api.registration(registrationData);
 
         Integer actualId = registrationResponse.id();
         String actualUsername = registrationResponse.username();
@@ -66,33 +63,17 @@ public class RegistrationTests extends TestBase {
 
         step("New user registration", () -> {
         RegistrationResponseModel registrationResponse =
-                given(registrationRequestSpec)
-                .body(registrationData)
-                .when()
-                .post("/users/register/")
-                .then()
-                .spec(successfulRegistrationResponseSpec)
-                .extract()
-                .as(RegistrationResponseModel.class);
+                api.registration(registrationData);
 
         String actualUsername = registrationResponse.username();
-
         assertThat(actualUsername).isEqualTo(username);
         });
 
         step("Registration with an already registered username", () -> {
         ExistingUserRegistrationResponseModel existingUserResponse =
-                given(registrationRequestSpec)
-                .body(registrationData)
-                .when()
-                .post("/users/register/")
-                .then()
-                .log().all()
-                .extract().body()
-                .as(ExistingUserRegistrationResponseModel.class);
+                api.registrationWithExistingUsername(registrationData);
 
         String actualError = existingUserResponse.username().getFirst();
-
         assertThat(actualError).isEqualTo(expectedError);
         });
 
