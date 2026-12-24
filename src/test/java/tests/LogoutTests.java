@@ -3,19 +3,11 @@ package tests;
 import api.AuthApiClient;
 import models.login.LoginBodyModel;
 import models.logout.EmptyTokenLogoutResponseBodyModel;
-import models.update.MissingUsernameUpdateResponseBodyModel;
 import org.junit.jupiter.api.Test;
 
 import static io.qameta.allure.Allure.step;
-import static io.restassured.RestAssured.given;
 import static java.lang.String.format;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
-import static org.hamcrest.Matchers.emptyString;
-import static org.hamcrest.Matchers.equalTo;
-import static specs.login.LoginSpec.loginRequestSpec;
-import static specs.login.LoginSpec.successfulLoginResponseSpec;
-import static specs.logout.LogoutSpec.*;
-
 public class LogoutTests extends TestBase {
 
     String username = "qaguru";
