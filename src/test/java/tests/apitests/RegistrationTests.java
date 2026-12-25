@@ -1,4 +1,4 @@
-package tests;
+package tests.apitests;
 
 import api.RegistrationApiClient;
 import models.registration.ExistingUserRegistrationResponseModel;
@@ -21,7 +21,7 @@ public class RegistrationTests extends TestBase {
     public void prepareTestData() {
         Faker faker = new Faker();
         username = faker.name().firstName();
-        password = faker.name().firstName();
+        password = "12345";
     }
 
     @Test

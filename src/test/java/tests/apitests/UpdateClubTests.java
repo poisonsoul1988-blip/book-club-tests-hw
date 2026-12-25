@@ -1,4 +1,4 @@
-package tests;
+package tests.apitests;
 
 import api.AuthApiClient;
 import api.ClubsApiClient;
@@ -40,7 +40,7 @@ public class UpdateClubTests extends TestBase {
     public static void createUserAndClub() {
         Faker faker = new Faker();
         username = faker.name().firstName() + System.currentTimeMillis();
-        password = faker.name().firstName();
+        password = "12345";
 
         RegistrationApiClient registrationApi = new RegistrationApiClient();
         AuthApiClient loginApi = new AuthApiClient();

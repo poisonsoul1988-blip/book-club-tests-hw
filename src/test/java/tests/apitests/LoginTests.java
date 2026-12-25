@@ -1,4 +1,4 @@
-package tests;
+package tests.apitests;
 
 import api.AuthApiClient;
 import models.login.*;

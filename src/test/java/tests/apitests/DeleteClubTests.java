@@ -1,4 +1,4 @@
-package tests;
+package tests.apitests;
 
 import api.AuthApiClient;
 import api.ClubsApiClient;
@@ -32,7 +32,7 @@ public class DeleteClubTests extends TestBase {
     public void successfulDeleteClubTest() {
         Faker faker = new Faker();
         username = faker.name().firstName() + System.currentTimeMillis();
-        password = faker.name().firstName();
+        password = "12345";
 
         step("New user registration", () -> {
             registrationApi.registration(new RegistrationBodyModel(username, password));
@@ -84,7 +84,7 @@ public class DeleteClubTests extends TestBase {
     public void deleteClubWithoutPermissionTest() {
         Faker faker = new Faker();
         username = faker.name().firstName() + System.currentTimeMillis();
-        password = faker.name().firstName();
+        password = "12345";
 
         step("New user registration", () -> {
             registrationApi.registration(new RegistrationBodyModel(username, password));
