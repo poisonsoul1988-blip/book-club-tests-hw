@@ -1,4 +1,4 @@
-package tests;
+package tests.apitests;
 
 import api.ClubsApiClient;
 import models.clubs.ClubResponseModel;

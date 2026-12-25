@@ -1,4 +1,4 @@
-package tests;
+package tests.apitests;
 
 import api.AuthApiClient;
 import api.RegistrationApiClient;
@@ -37,7 +37,7 @@ public class UpdateTests extends TestBase {
     public void prepareTestData() {
         Faker faker = new Faker();
         username = faker.name().firstName() + System.currentTimeMillis();
-        password = faker.name().firstName();
+        password = "12345";
         usernameNew = faker.name().firstName() + "_" + UUID.randomUUID().toString().substring(0, 8);
         firstName = faker.name().firstName();
         lastName = faker.name().lastName();
